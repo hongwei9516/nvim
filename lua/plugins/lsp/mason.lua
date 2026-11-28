@@ -5,6 +5,11 @@ local servers = {
     tombi = require 'plugins.lsp.settings.tombi',
 }
 
+-- 非 LSP 工具列表（Linter / Formatter）
+local ensure_installed_tools = {
+    'markdownlint',
+}
+
 local mason_opts = {}
 
 local mason_lspconfig_opts = {
@@ -39,6 +44,17 @@ local function load_mason()
 
     require('mason').setup(mason_opts)
     require('mason-lspconfig').setup(mason_lspconfig_opts)
+
+    -- 自动安装缺失的 Linter / Formatter
+    local mr = require 'mason-registry'
+    mr.refresh(function()
+        for _, tool in ipairs(ensure_installed_tools) do
+            if mr.has_package(tool) then
+                local pkg = mr.get_package(tool)
+                if not pkg:is_installed() then pkg:install() end
+            end
+        end
+    end)
 end
 
 -- 首次进入缓冲区时初始化

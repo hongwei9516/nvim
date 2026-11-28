@@ -6,6 +6,16 @@ local function get_telescope_opts()
                 file_ignore_patterns = { '^%.git/', '/%.git/' },
             },
         },
+        defaults = {
+            mappings = {
+                i = {
+                    ['<C-s>'] = 'select_horizontal',
+                },
+                n = {
+                    ['<C-s>'] = 'select_horizontal',
+                },
+            },
+        },
         extensions = {
             -- ui-select 用下拉样式
             ['ui-select'] = { require('telescope.themes').get_dropdown {} },

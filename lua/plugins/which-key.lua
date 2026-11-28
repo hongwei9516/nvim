@@ -1,5 +1,5 @@
 local opts = {
-    preset = 'modern',
+    preset = 'helix',
     delay = 200,
     spec = {
         { '<leader>b', group = 'Buffer' },
@@ -15,7 +15,16 @@ local opts = {
         { '<leader>t', group = 'Toggle' },
 
         { '<leader>h', icon = { icon = ' ', color = 'cyan' } },
+
         { '<leader>w', icon = { icon = ' ', color = 'green' } },
+
+        { '<leader>tr', mode = 'n', icon = { icon = '󰊿 ', color = 'blue' } },
+
+        { '<leader>t', mode = 'v', icon = { icon = '󰊿 ', color = 'blue' } },
+
+        { '<leader>v', icon = { icon = ' ', color = 'azure' } },
+
+        { '<leader>-', icon = { icon = ' ', color = 'azure' } },
     },
 }
 

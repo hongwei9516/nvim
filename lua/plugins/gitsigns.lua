@@ -59,7 +59,6 @@ local opts = {
 
 -- 首次进入缓冲区时初始化
 local gitsigns_group = vim.api.nvim_create_augroup('SetupGitsigns', { clear = true })
-
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     group = gitsigns_group,
     once = true,
