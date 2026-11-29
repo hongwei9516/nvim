@@ -5,6 +5,7 @@ local opts = {
     format_on_save = function(bufnr)
         local enabled_filetypes = {
             lua = true,
+            zsh = true,
         }
         if enabled_filetypes[vim.bo[bufnr].filetype] then return { timeout_ms = 500 } end
         return nil
@@ -13,6 +14,9 @@ local opts = {
         lsp_format = 'fallback', -- 优先 LSP 格式化
     },
     formatters_by_ft = {
+        sh = { 'shfmt' },
+        bash = { 'shfmt' },
+        zsh = { 'shfmt' },
         lua = { 'stylua' },
         markdown = { 'markdownlint' },
     },

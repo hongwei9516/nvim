@@ -25,6 +25,8 @@ local opts = {
         { '<leader>v', icon = { icon = ' ', color = 'azure' } },
 
         { '<leader>-', icon = { icon = ' ', color = 'azure' } },
+
+        { '<leader>c', group = 'Crates', icon = { icon = ' ', color = 'orange' } },
     },
 }
 

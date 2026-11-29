@@ -7,14 +7,25 @@ local servers = {
 
 -- 非 LSP 工具列表（Linter / Formatter）
 local ensure_installed_tools = {
+    'shfmt',
     'markdownlint',
 }
+
+-- 合并 LSP 与工具列表，统一交给 mason-tool-installer 管理
+local all_tools = vim.list_extend(vim.tbl_keys(servers), ensure_installed_tools)
 
 local mason_opts = {}
 
 local mason_lspconfig_opts = {
     automatic_enable = true,
-    ensure_installed = vim.tbl_keys(servers),
+}
+
+local mason_tool_installer_opts = {
+    ensure_installed = all_tools,
+    auto_update = true, -- 自动在后台检测并升级已安装的包
+    run_on_start = true, -- 触发 load_mason 时自动检查安装
+    start_delay = 1000, -- 延迟 1 秒执行，避免抢占首屏渲染资源
+    debounce_hours = 24, -- 24 小时内不重复检查更新，避免频繁请求 API
 }
 
 -- 懒加载的 Mason 命令
@@ -44,17 +55,7 @@ local function load_mason()
 
     require('mason').setup(mason_opts)
     require('mason-lspconfig').setup(mason_lspconfig_opts)
-
-    -- 自动安装缺失的 Linter / Formatter
-    local mr = require 'mason-registry'
-    mr.refresh(function()
-        for _, tool in ipairs(ensure_installed_tools) do
-            if mr.has_package(tool) then
-                local pkg = mr.get_package(tool)
-                if not pkg:is_installed() then pkg:install() end
-            end
-        end
-    end)
+    require('mason-tool-installer').setup(mason_tool_installer_opts)
 end
 
 -- 首次进入缓冲区时初始化
