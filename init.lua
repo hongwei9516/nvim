@@ -46,3 +46,5 @@ require 'plugins.crates'
 require 'plugins.lint'
 -- Git
 require 'plugins.gitsigns'
+-- 自动切换输入法
+require 'plugins.smart-input'

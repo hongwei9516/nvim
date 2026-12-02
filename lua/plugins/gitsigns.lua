@@ -2,6 +2,7 @@ local map = require('utils').map
 
 -- gitsigns
 local opts = {
+    attach_to_untracked = true,
     -- 侧栏符号
     signs = {
         add = { text = '+' }, ---@diagnostic disable-line: missing-fields

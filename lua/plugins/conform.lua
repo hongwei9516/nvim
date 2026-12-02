@@ -19,6 +19,7 @@ local opts = {
         zsh = { 'shfmt' },
         lua = { 'stylua' },
         markdown = { 'markdownlint' },
+        json = { 'prettier' },
     },
 }
 

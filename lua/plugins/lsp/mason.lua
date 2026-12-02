@@ -9,6 +9,7 @@ local servers = {
 local ensure_installed_tools = {
     'shfmt',
     'markdownlint',
+    'prettier',
 }
 
 -- 合并 LSP 与工具列表，统一交给 mason-tool-installer 管理
@@ -25,7 +26,7 @@ local mason_tool_installer_opts = {
     auto_update = true, -- 自动在后台检测并升级已安装的包
     run_on_start = true, -- 触发 load_mason 时自动检查安装
     start_delay = 1000, -- 延迟 1 秒执行，避免抢占首屏渲染资源
-    debounce_hours = 24, -- 24 小时内不重复检查更新，避免频繁请求 API
+    -- debounce_hours = 24, -- 24 小时内不重复检查更新，避免频繁请求 API
 }
 
 -- 懒加载的 Mason 命令

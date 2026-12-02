@@ -61,6 +61,8 @@ local plugins = {
 
     -- Git
     gh 'lewis6991/gitsigns.nvim',
+
+    gh 'hongwei9516/smart-input.nvim',
 }
 
 if vim.fn.executable 'make' == 1 then table.insert(plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end

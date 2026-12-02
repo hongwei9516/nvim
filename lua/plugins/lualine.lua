@@ -1,5 +1,4 @@
--- 状态栏（其余均用默认值）
-require('lualine').setup {
+local opts = {
     options = {
         -- 无分隔符
         component_separators = { left = '', right = '' },
@@ -8,3 +7,9 @@ require('lualine').setup {
         globalstatus = true,
     },
 }
+
+vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
+    pattern = '*',
+    once = true,
+    callback = function() require('lualine').setup(opts) end,
+})
