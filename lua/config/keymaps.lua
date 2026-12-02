@@ -29,6 +29,17 @@ map('n', '<C-D-j>', '<cmd>resize +2<CR>', 'Increase window height')
 map('n', '<C-D-k>', '<cmd>resize -2<CR>', 'Decrease window height')
 map('n', '<C-D-l>', '<cmd>vertical resize +2<CR>', 'Increase window width')
 
+map('n', 'J', 'mzJ`z', 'Join lines without moving cursor', { silent = false })
+
+map('n', '<leader>rw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], 'Replace word', { silent = false })
+map('n', '<leader>X', '<cmd>!chmod +x %<CR>', 'Executable')
+
+-- native undotree
+map('n', '<leader>tu', function()
+    vim.cmd.packadd 'nvim.undotree'
+    require('undotree').open()
+end, 'Undotree')
+
 ------------------------------ Insert ------------------------------
 -- jk 退出插入模式
 map('i', 'jk', '<esc>', 'Exit insert mode')

@@ -27,13 +27,34 @@ vim.api.nvim_create_autocmd('BufReadPost', {
     end,
 })
 
+local close_with_q_group = vim.api.nvim_create_augroup('CloseWithQ', { clear = true })
+
 -- 特定辅助窗口（help、qf、man 等）按 q 直接关闭
 vim.api.nvim_create_autocmd('FileType', {
-    group = vim.api.nvim_create_augroup('CloseWithQ', { clear = true }),
-    pattern = { 'help', 'man', 'qf', 'lspinfo', 'checkhealth', 'notify' },
+    group = close_with_q_group,
+    pattern = { 'help', 'man', 'qf', 'lspinfo', 'checkhealth', 'notify', 'nvim-undotree' },
     callback = function(ev)
         vim.bo[ev.buf].buflisted = false
         vim.keymap.set('n', 'q', '<cmd>close<cr>', { buffer = ev.buf, silent = true, desc = 'Close window' })
+    end,
+})
+
+-- Diff 模式下按 q 关闭 gitsigns 对比窗口并退出 diff 模式
+vim.api.nvim_create_autocmd('OptionSet', {
+    group = close_with_q_group,
+    pattern = 'diff',
+    callback = function()
+        if vim.wo.diff then
+            vim.keymap.set('n', 'q', function()
+                vim.cmd 'diffoff!'
+                for _, win in ipairs(vim.api.nvim_list_wins()) do
+                    local buf = vim.api.nvim_win_get_buf(win)
+                    if vim.api.nvim_buf_get_name(buf):match '^gitsigns://' then vim.api.nvim_win_close(win, true) end
+                end
+            end, { buffer = true, silent = true, desc = 'Quit diff mode' })
+        else
+            pcall(vim.keymap.del, 'n', 'q', { buffer = true })
+        end
     end,
 })
 
