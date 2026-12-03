@@ -6,6 +6,26 @@ local opts = {
         -- 全局状态栏
         globalstatus = true,
     },
+
+    sections = {
+        lualine_b = {
+            'branch',
+            {
+                'diff',
+                source = function()
+                    local gitsigns = vim.b.gitsigns_status_dict
+                    if gitsigns then
+                        return {
+                            added = gitsigns.added,
+                            modified = gitsigns.changed,
+                            removed = gitsigns.removed,
+                        }
+                    end
+                end,
+            },
+            'diagnostics',
+        },
+    },
 }
 
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {

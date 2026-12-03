@@ -74,3 +74,13 @@ vim.api.nvim_create_autocmd('VimResized', {
     end,
     desc = 'Auto resize splits when terminal window is resized',
 })
+
+-- 当 gitsigns 状态更新（如 git commit / checkout / stage）时，立即刷新 lualine
+vim.api.nvim_create_autocmd('User', {
+    pattern = 'GitSignsUpdate',
+    group = vim.api.nvim_create_augroup('LualineGitRefresh', { clear = true }),
+    callback = function()
+        local ok, lualine = pcall(require, 'lualine')
+        if ok then lualine.refresh { place = { 'statusline' } } end
+    end,
+})
