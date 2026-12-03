@@ -2,7 +2,7 @@
 vim.loader.enable()
 
 -- UI2(Reduce Hit-Enter Prompt)
-require('vim._core.ui2').enable {}
+require 'ui2'
 
 -- 基础选项设置
 require 'config.options'

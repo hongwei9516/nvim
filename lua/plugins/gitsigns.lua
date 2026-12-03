@@ -63,5 +63,9 @@ local gitsigns_group = vim.api.nvim_create_augroup('SetupGitsigns', { clear = tr
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     group = gitsigns_group,
     once = true,
-    callback = function() require('gitsigns').setup(opts) end,
+    callback = function()
+        local gitsigns = require 'gitsigns'
+        gitsigns.setup(opts) -- 控制 gitsigns 标志显示/隐藏
+        gitsigns.toggle_signs(false)
+    end,
 })

@@ -22,24 +22,36 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
         -- 引用高亮（每个缓冲区独立 group，避免多客户端冲突）
-        if client and client:supports_method('textDocument/documentHighlight', ev.buf) then
-            local highlight_augroup = vim.api.nvim_create_augroup('lsp-highlight-' .. buf, { clear = true })
+        if client and client:supports_method('textDocument/documentHighlight', buf) then
+            local highlight_augroup = vim.api.nvim_create_augroup('lsp-highlight' .. buf, { clear = true })
 
-            vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+            local is_highlighted = false
+            vim.keymap.set('n', '<leader>lh', function()
+                if not is_highlighted then
+                    vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+                        buffer = buf,
+                        group = highlight_augroup,
+                        callback = vim.lsp.buf.document_highlight,
+                    })
+                    vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
+                        buffer = buf,
+                        group = highlight_augroup,
+                        callback = vim.lsp.buf.clear_references,
+                    })
+                    is_highlighted = true
+                else
+                    vim.lsp.buf.clear_references()
+                    vim.api.nvim_clear_autocmds { group = highlight_augroup, buffer = buf }
+                    is_highlighted = false
+                end
+            end, {
                 buffer = buf,
-                group = highlight_augroup,
-                callback = vim.lsp.buf.document_highlight,
-            })
-
-            vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-                buffer = buf,
-                group = highlight_augroup,
-                callback = vim.lsp.buf.clear_references,
+                desc = 'Highlight references',
             })
 
             -- 断开时清理
             vim.api.nvim_create_autocmd('LspDetach', {
-                group = vim.api.nvim_create_augroup('lsp-detach-' .. buf, { clear = true }),
+                group = vim.api.nvim_create_augroup('lsp-detach' .. buf, { clear = true }),
                 once = true,
                 callback = function(ev2)
                     vim.lsp.buf.clear_references()
@@ -49,8 +61,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end
 
         -- inlay hint 切换
-        if client and client:supports_method('textDocument/inlayHint', ev.buf) then
-            map('n', '<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = ev.buf }) end, 'Inlay Hints')
+        if client and client:supports_method('textDocument/inlayHint', buf) then
+            map('n', '<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = buf }) end, 'Inlay Hints')
         end
     end,
 })

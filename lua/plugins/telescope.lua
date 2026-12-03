@@ -1,11 +1,5 @@
 local function get_telescope_opts()
     return {
-        pickers = {
-            find_files = {
-                -- 同时覆盖“根目录下的 .git”和“子目录（如 Git Submodule）里的 .git
-                file_ignore_patterns = { '^%.git/', '/%.git/' },
-            },
-        },
         defaults = {
             mappings = {
                 i = {
@@ -14,6 +8,12 @@ local function get_telescope_opts()
                 n = {
                     ['<C-s>'] = 'select_horizontal',
                 },
+            },
+        },
+        pickers = {
+            find_files = {
+                -- 同时覆盖“根目录下的 .git”和“子目录（如 Git Submodule）里的 .git
+                file_ignore_patterns = { '^%.git/', '/%.git/' },
             },
         },
         extensions = {
@@ -104,6 +104,16 @@ map(
         follow = true,
     }),
     'Neovim Files'
+)
+
+-- Neovim 主题
+map(
+    'n',
+    '<leader>sC',
+    builtin('colorscheme', {
+        enable_preview = true,
+    }),
+    'Neovim Colorscheme'
 )
 
 -- LSP 跳转键位

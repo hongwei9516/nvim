@@ -6,66 +6,60 @@ vim.g.maplocalleader = ' '
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwplugin = 1
 
-local options = {
+-- \t 长度为 4 个单位
+vim.o.tabstop = 4
+-- <tab> <bs> 一次 4 个单位
+vim.o.softtabstop = 4
+-- << >> == 一次 4 个单位
+-- == --> 自动对齐
+vim.o.shiftwidth = 4
+-- <tab> --> 空格
+vim.o.expandtab = true
+-- 长文本换行自动缩紧对齐
+vim.o.breakindent = true
 
-    -- \t 长度为 4 个单位
-    tabstop = 4,
-    -- <tab> <bs> 一次 4 个单位
-    softtabstop = 4,
-    -- << >> == 一次 4 个单位
-    -- == --> 自动对齐
-    shiftwidth = 4,
-    -- <tab> --> 空格
-    expandtab = true,
-    -- 长文本换行自动缩紧对齐
-    breakindent = true,
+-- 搜索忽略大小写 \c 强制忽略大小写
+vim.o.ignorecase = true
+-- 大写时严格匹配 \C 强制严格匹配
+vim.o.smartcase = true
 
-    -- 搜索忽略大小写 \c 强制忽略大小写
-    ignorecase = true,
-    -- 大写时严格匹配 \C 强制严格匹配
-    smartcase = true,
+-- 分屏位置
+vim.o.splitright = true
+vim.o.splitbelow = true
 
-    -- 分屏位置
-    splitright = true,
-    splitbelow = true,
+-- CursorHold 响应间隔
+-- 诊断信息、gitsigns刷新等依赖 CursorHold 刷新
+vim.o.updatetime = 250
+-- 组合键等待时间间隔
+vim.o.timeoutlen = 300
 
-    -- CursorHold 响应间隔
-    -- 诊断信息、gitsigns刷新等依赖 CursorHold 刷新
-    updatetime = 250,
-    -- 组合键等待时间间隔
-    timeoutlen = 300,
+-- a --> always
+vim.o.mouse = 'a'
+-- 高亮当前行
+vim.o.cursorline = true
+vim.o.colorcolumn = '160'
+-- 上下滚动时预留 8 行视野
+vim.o.scrolloff = 8
 
-    -- a --> always
-    mouse = 'a',
-    -- 高亮当前行
-    cursorline = true,
-    -- 上下滚动时预留 8 行视野
-    scrolloff = 8,
+-- 不显示模式
+vim.o.showmode = false
+-- 不显示命令行
+vim.o.cmdheight = 0
+-- 圆角浮动窗口
+vim.o.winborder = 'rounded'
 
-    -- 不显示模式
-    showmode = false,
-    -- 不显示命令行
-    cmdheight = 0,
-    -- 圆角浮动窗口
-    winborder = 'rounded',
+-- 实时预览替换
+vim.o.inccommand = 'split'
 
-    -- 实时预览替换
-    inccommand = 'split',
+-- 退出前确认 是否保存文件
+vim.o.confirm = true
 
-    -- 退出前确认 是否保存文件
-    confirm = true,
-
-    -- 关闭备份文件
-    backup = false,
-    -- 关闭缓存文件
-    swapfile = false,
-    -- 开启回退文件
-    undofile = true,
-}
-
-for k, v in pairs(options) do
-    vim.o[k] = v
-end
+-- 关闭备份文件
+vim.o.backup = false
+-- 关闭缓存文件
+vim.o.swapfile = false
+-- 开启回退文件
+vim.o.undofile = true
 
 -- unnamed register --> neovim 默认剪切板
 -- plus register --> 系统剪切板

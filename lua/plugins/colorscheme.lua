@@ -13,6 +13,16 @@ require('catppuccin').setup {
             indentscope_color = '',
         },
     },
+    custom_highlights = function(colors)
+        return {
+            TelescopeMatching = {
+                fg = colors.red, -- 深色文字（在亮色背景上最清晰）
+                style = { 'bold' },
+            },
+
+            TelescopeSelection = { fg = 'NONE', bg = colors.surface0, style = { 'bold' } },
+        }
+    end,
 }
 
 -- 先 setup 再应用

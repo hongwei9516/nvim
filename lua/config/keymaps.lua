@@ -67,7 +67,7 @@ map('n', '<leader>bo', function()
     end
 end, 'Delete other buffers')
 ------------------------------ Zen UI ------------------------------
-vim.g.zen_mode = false
+vim.g.zen_mode = true
 local saved_layout = nil
 
 map('n', '<leader>z', function()
@@ -78,8 +78,8 @@ map('n', '<leader>z', function()
     vim.o.relativenumber = not zen
     vim.o.signcolumn = zen and 'no' or 'yes'
 
-    -- -- 控制 gitsigns 标志显示/隐藏
-    -- pcall(function() require('gitsigns').toggle_signs(not zen) end)
+    -- 控制 gitsigns 标志显示/隐藏
+    pcall(function() require('gitsigns').toggle_signs(not zen) end)
 
     local has_splits = #vim.api.nvim_tabpage_list_wins(0) > 1
 
