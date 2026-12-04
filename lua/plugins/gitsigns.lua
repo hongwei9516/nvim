@@ -50,8 +50,8 @@ local opts = {
         map('n', '<leader>gq', gitsigns.setqflist, 'Quickfix list (all changes in this file)', buf_opts)
 
         -- 开关
-        map('n', '<leader>tb', gitsigns.toggle_current_line_blame, 'Blame line', buf_opts)
-        map('n', '<leader>tw', gitsigns.toggle_word_diff, 'Word diff', buf_opts)
+        map('n', '<leader>ub', gitsigns.toggle_current_line_blame, 'Blame line', buf_opts)
+        map('n', '<leader>uw', gitsigns.toggle_word_diff, 'Word diff', buf_opts)
 
         -- 文本对象
         map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, 'text object inside hunk', buf_opts)
@@ -66,6 +66,5 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     callback = function()
         local gitsigns = require 'gitsigns'
         gitsigns.setup(opts) -- 控制 gitsigns 标志显示/隐藏
-        gitsigns.toggle_signs(false)
     end,
 })

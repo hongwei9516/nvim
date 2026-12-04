@@ -6,6 +6,10 @@ vim.g.maplocalleader = ' '
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwplugin = 1
 
+-- 行号和相对行号
+vim.o.number = true
+vim.o.relativenumber = true
+
 -- \t 长度为 4 个单位
 vim.o.tabstop = 4
 -- <tab> <bs> 一次 4 个单位
@@ -37,6 +41,7 @@ vim.o.timeoutlen = 300
 vim.o.mouse = 'a'
 -- 高亮当前行
 vim.o.cursorline = true
+-- 垂直参考线
 vim.o.colorcolumn = '160'
 -- 上下滚动时预留 8 行视野
 vim.o.scrolloff = 8
@@ -45,6 +50,8 @@ vim.o.scrolloff = 8
 vim.o.showmode = false
 -- 不显示命令行
 vim.o.cmdheight = 0
+-- 始终显示诊断列
+vim.o.signcolumn = 'yes'
 -- 圆角浮动窗口
 vim.o.winborder = 'rounded'
 
@@ -79,6 +86,13 @@ vim.opt.listchars = {
     -- 不换行空格（Non-breaking space，Unicode U+00A0）
     nbsp = '␣',
 }
+
+-- eob --> end of buffer
+-- 默认为 ~
+vim.opt.fillchars:append { eob = ' ' }
+
+-- 跨行移动
+vim.opt.whichwrap:append '<>[]hl'
 
 -- 诊断显示
 vim.diagnostic.config {

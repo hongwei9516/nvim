@@ -20,6 +20,7 @@ map('n', '<C-j>', '<C-w>j', 'Focus lower window')
 map('n', '<C-k>', '<C-w>k', 'Focus upper window')
 map('n', '<C-l>', '<C-w>l', 'Focus right window')
 
+-- 窗口分割
 map('n', '<leader>-', '<cmd>split<cr>', '-')
 map('n', '<leader>v', '<cmd>vsplit<cr>', '|')
 
@@ -29,13 +30,14 @@ map('n', '<C-D-j>', '<cmd>resize +2<CR>', 'Increase window height')
 map('n', '<C-D-k>', '<cmd>resize -2<CR>', 'Decrease window height')
 map('n', '<C-D-l>', '<cmd>vertical resize +2<CR>', 'Increase window width')
 
+-- 合并行时不移动 cursor
 map('n', 'J', 'mzJ`z', 'Join lines without moving cursor', { silent = false })
 
+-- Replace word
 map('n', '<leader>rw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], 'Replace word', { silent = false })
-map('n', '<leader>X', '<cmd>!chmod +x %<CR>', 'Executable')
 
 -- native undotree
-map('n', '<leader>tu', function()
+map('n', '<leader>uu', function()
     vim.cmd.packadd 'nvim.undotree'
     require('undotree').open()
 end, 'Undotree')
@@ -66,42 +68,6 @@ map('n', '<leader>bo', function()
         if buf ~= current_buf and vim.bo[buf].buflisted then pcall(vim.api.nvim_buf_delete, buf, { force = false }) end
     end
 end, 'Delete other buffers')
------------------------------- Zen UI ------------------------------
-vim.g.zen_mode = true
-local saved_layout = nil
-
-map('n', '<leader>z', function()
-    local zen = not vim.g.zen_mode
-    vim.g.zen_mode = zen
-
-    vim.o.number = not zen
-    vim.o.relativenumber = not zen
-    vim.o.signcolumn = zen and 'no' or 'yes'
-
-    -- 控制 gitsigns 标志显示/隐藏
-    pcall(function() require('gitsigns').toggle_signs(not zen) end)
-
-    local has_splits = #vim.api.nvim_tabpage_list_wins(0) > 1
-
-    if zen then
-        if has_splits then
-            saved_layout = vim.fn.winrestcmd()
-            vim.cmd 'wincmd |'
-            vim.cmd 'wincmd _'
-        else
-            saved_layout = nil
-        end
-    else
-        if has_splits then
-            if saved_layout then
-                vim.cmd(saved_layout)
-            else
-                vim.cmd 'wincmd ='
-            end
-        end
-        saved_layout = nil
-    end
-end, 'Zen UI')
 
 ---------------------------- Translate -----------------------------
 local function bob_translate(text)
@@ -120,7 +86,7 @@ local function bob_translate(text)
 end
 
 -- Normal 模式：翻译光标下的单词
-map('n', '<leader>tr', function() bob_translate(vim.fn.expand '<cword>') end, 'Translate Word')
+map('n', '<leader>lt', function() bob_translate(vim.fn.expand '<cword>') end, 'Translate Word')
 
 -- Visual 模式：翻译选中的文本（支持多行）
 map('v', '<leader>t', function()

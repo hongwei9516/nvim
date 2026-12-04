@@ -15,9 +15,7 @@ local plugins = {
     gh 'nvim-lualine/lualine.nvim',
 
     -- 模糊查找
-    gh 'nvim-lua/plenary.nvim',
-    gh 'nvim-telescope/telescope.nvim',
-    gh 'nvim-telescope/telescope-ui-select.nvim',
+    gh 'folke/snacks.nvim',
 
     -- LSP
     gh 'j-hui/fidget.nvim',
@@ -25,6 +23,7 @@ local plugins = {
     gh 'mason-org/mason.nvim',
     gh 'mason-org/mason-lspconfig.nvim',
     gh 'WhoIsSethDaniel/mason-tool-installer.nvim',
+    gh 'folke/lazydev.nvim',
 
     -- Rust
     {
@@ -62,9 +61,8 @@ local plugins = {
     -- Git
     gh 'lewis6991/gitsigns.nvim',
 
+    -- 中英切换
     gh 'hongwei9516/smart-input.nvim',
 }
-
-if vim.fn.executable 'make' == 1 then table.insert(plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
 vim.pack.add(plugins)

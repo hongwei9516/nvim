@@ -25,9 +25,11 @@ require 'plugins.mini'
 -- 状态栏
 require 'plugins.lualine'
 -- 模糊查找
-require 'plugins.telescope'
+require 'plugins.snacks'
 -- LSP
 require 'plugins.lsp'
+-- Lazydev
+require 'plugins.lazydev'
 -- 代码补全
 require 'plugins.cmp'
 -- 格式化
@@ -46,5 +48,5 @@ require 'plugins.crates'
 require 'plugins.lint'
 -- Git
 require 'plugins.gitsigns'
--- 自动切换输入法
+-- 中英切换
 require 'plugins.smart-input'
