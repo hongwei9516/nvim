@@ -14,6 +14,30 @@ require('snacks').setup {
                 },
             },
         },
+        exclude = {
+            'Library', -- 排除 macOS 系统资源库缓存，避免搜出海量系统文件
+            '.git',
+            'node_modules',
+        },
+    },
+    dashboard = {
+        enabled = true,
+        preset = {
+            keys = {
+                { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
+                { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
+                { icon = ' ', key = 'g', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
+                { icon = ' ', key = 'r', desc = 'Recent Files', action = ":lua Snacks.dashboard.pick('oldfiles')" },
+                { icon = ' ', key = 'p', desc = 'Projects', action = ":lua Snacks.dashboard.pick('projects')" },
+                { icon = ' ', key = 'c', desc = 'Config', action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+                { icon = ' ', key = 's', desc = 'Restore Session', section = 'session' },
+                { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
+            },
+        },
+        sections = {
+            { section = 'header' },
+            { section = 'keys', gap = 1, padding = 1 },
+        },
     },
     scratch = {
         enabled = true,
@@ -28,9 +52,8 @@ require('snacks').setup {
 }
 
 local map = require('utils').map
-
 -- File
-map('n', '<leader><space>', function() Snacks.picker.smart() end, 'Smart Find Files')
+map('n', '<leader><space>', function() Snacks.picker.smart() end, 'Smart Files')
 map('n', '<leader>sf', function() Snacks.picker.files() end, 'Files')
 map('n', '<leader>sr', function() Snacks.picker.recent() end, 'Recent Files')
 
@@ -39,7 +62,7 @@ map('n', '<leader>/', function()
     Snacks.picker.lines {
         layout = { preset = 'select', preview = 'main' },
     }
-end, 'Buffer Lines')
+end, '/')
 map('n', '<leader>bb', function() Snacks.picker.buffers() end, 'Buffers')
 map('n', '<leader>bs', function() Snacks.scratch() end, 'Scratch')
 
@@ -123,8 +146,51 @@ map('n', '<leader>gg', function() Snacks.lazygit() end, 'Lazygit')
 -- Terminal
 map({ 'n', 't' }, '<C-/>', function() Snacks.terminal() end, 'Toggle Terminal')
 
+-- Reference Jump
 map({ 'n', 't' }, ']]', function() Snacks.words.jump(vim.v.count1) end, 'Next Reference')
 map({ 'n', 't' }, '[[', function() Snacks.words.jump(-vim.v.count1) end, 'Prev Reference')
+
+-- Undotree
+map(
+    'n',
+    '<leader>uu',
+    function()
+        Snacks.picker.undo {
+            layout = {
+                preset = 'default',
+                preview = 'main',
+                layout = {
+                    position = 'right',
+                    width = 0.20,
+                },
+            },
+            auto_close = false,
+            focus = 'list',
+        }
+    end,
+    'Undotree'
+)
+
+-- Git Log
+map(
+    'n',
+    '<leader>gh',
+    function()
+        Snacks.picker.git_log_file {
+            layout = {
+                preset = 'sidebar',
+                preview = 'main',
+                layout = {
+                    position = 'right',
+                    width = 0.25,
+                },
+            },
+            auto_close = false,
+            focus = 'list',
+        }
+    end,
+    'Git File History'
+)
 
 -----------------------------------------------------------------------------------------------------------------------------
 _G.dd = function(...) Snacks.debug.inspect(...) end
@@ -147,3 +213,17 @@ Snacks.toggle.indent():map '<leader>ug'
 Snacks.toggle.dim():map '<leader>uD'
 
 Snacks.toggle.option('conceallevel', { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }):map '<leader>uc'
+
+-----------------------------------------------------------------------------------------------------------------------------
+-- Which-key
+local ok, wk = pcall(require, 'which-key')
+if ok then
+    wk.add {
+        -- Search in current buffer
+        { '<leader>/', icon = { icon = ' ', color = 'green' } },
+
+        -- Zen mode
+        { '<leader>z', icon = { icon = ' ', color = 'purple' } },
+        { '<leader>Z', icon = { icon = ' ', color = 'purple' } },
+    }
+end

@@ -36,12 +36,6 @@ map('n', 'J', 'mzJ`z', 'Join lines without moving cursor', { silent = false })
 -- Replace word
 map('n', '<leader>rw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], 'Replace word', { silent = false })
 
--- native undotree
-map('n', '<leader>uu', function()
-    vim.cmd.packadd 'nvim.undotree'
-    require('undotree').open()
-end, 'Undotree')
-
 ------------------------------ Insert ------------------------------
 -- jk 退出插入模式
 map('i', 'jk', '<esc>', 'Exit insert mode')

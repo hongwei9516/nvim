@@ -1,5 +1,8 @@
--- blink.cmp
 local opts = {
+    term = {
+        enabled = false,
+    },
+
     keymap = {
         preset = 'enter', -- 回车确认
         ['<C-t>'] = { 'show', 'show_documentation', 'hide_documentation' },
@@ -64,9 +67,17 @@ local opts = {
     signature = { enabled = true },
 }
 
--- 首次进入插入/命令行模式时初始化
+local loaded = false
+local function load_cmp()
+    if loaded then return end
+    loaded = true
+
+    require('blink-cmp').setup(opts)
+end
+
+local group = vim.api.nvim_create_augroup('SetupBlinkCmp', { clear = true })
 vim.api.nvim_create_autocmd({ 'InsertEnter', 'CmdlineEnter' }, {
-    group = vim.api.nvim_create_augroup('SetupBlinkCmp', { clear = true }),
+    group = group,
     once = true,
-    callback = function() require('blink.cmp').setup(opts) end,
+    callback = load_cmp,
 })

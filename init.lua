@@ -1,7 +1,7 @@
 -- Lua 缓存加载器
 vim.loader.enable()
 
--- UI2(Reduce Hit-Enter Prompt)
+-- UI2
 require 'ui2'
 
 -- 基础选项设置

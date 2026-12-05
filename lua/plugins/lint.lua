@@ -4,8 +4,9 @@ local linters_by_ft = {
 }
 
 local loaded = false
+local group = vim.api.nvim_create_augroup('lint', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
-    group = vim.api.nvim_create_augroup('lint', { clear = true }),
+    group = group,
     callback = function()
         -- 不可修改的缓冲区跳过（同时拦截 Telescope 预览窗口）
         if not vim.bo.modifiable or vim.bo.buftype ~= '' then return end

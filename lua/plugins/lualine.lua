@@ -28,8 +28,17 @@ local opts = {
     },
 }
 
+local loaded = false
+local function load_lualine()
+    if loaded then return end
+    loaded = true
+
+    require('lualine').setup(opts)
+end
+
+local group = vim.api.nvim_create_augroup('SetupLualine', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
-    pattern = '*',
+    group = group,
     once = true,
-    callback = function() require('lualine').setup(opts) end,
+    callback = load_lualine,
 })

@@ -19,7 +19,8 @@ local opts = {
         zsh = { 'shfmt' },
         lua = { 'stylua' },
         markdown = { 'markdownlint' },
-        json = { 'prettier' },
+        json = { 'biome', 'prettierd', 'prettier', stop_after_first = true },
+        jsonc = { 'biome', 'prettierd', 'prettier', stop_after_first = true },
     },
 }
 
@@ -32,8 +33,9 @@ local function load_conform()
 end
 
 -- 保存时触发（首次才加载）
+local group = vim.api.nvim_create_augroup('SetupConform', { clear = true })
 vim.api.nvim_create_autocmd('BufWritePre', {
-    group = vim.api.nvim_create_augroup('SetupConform', { clear = true }),
+    group = group,
     once = true,
     callback = function(args)
         load_conform()

@@ -1,11 +1,16 @@
 local opts = {}
 
-local group = vim.api.nvim_create_augroup('SetupSmartInput', {
-    clear = true,
-})
+local loaded = false
+local function load_smart_input()
+    if loaded then return end
+    loaded = true
 
+    require('smart_input').setup(opts)
+end
+
+local group = vim.api.nvim_create_augroup('SetupSmartInput', { clear = true })
 vim.api.nvim_create_autocmd('InsertEnter', {
     group = group,
     once = true,
-    callback = function() require('smart_input').setup(opts) end,
+    callback = load_smart_input,
 })

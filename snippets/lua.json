@@ -1,0 +1,32 @@
+{
+  "Which-Key Group Registration": {
+    "prefix": "wk",
+    "body": [
+      "-- Which-key",
+      "local ok, wk = pcall(require, 'which-key')",
+      "if ok then",
+      "\twk.add {",
+      "\t\t{ '<leader>${1:c}', group = '${2:GroupName}', icon = { icon = '${3: }', color = '${4:orange}' }, buffer = ${5:buf} },",
+      "\t}",
+      "end$0"
+    ],
+    "description": "Safe which-key group registration with pcall"
+  },
+  "Lazy Load Plugin Template": {
+    "prefix": "lazy",
+    "body": [
+      "local opts = {",
+      "\t$1",
+      "}",
+      "",
+      "local loaded = false",
+      "local function load_${2:plugin_name}()",
+      "\tif loaded then return end",
+      "\tloaded = true",
+      "",
+      "\trequire('${3:$2}').setup(opts)",
+      "end$0"
+    ],
+    "description": "Standard lazy-load wrapper with loaded flag and opts"
+  }
+}

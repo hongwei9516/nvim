@@ -6,10 +6,18 @@ local opts = {
     },
 }
 
+local loaded = false
+local function load_lazydev()
+    if loaded then return end
+    loaded = true
+
+    require('lazydev').setup(opts)
+end
+
 local group = vim.api.nvim_create_augroup('SetupLazydev', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
     group = group,
     pattern = 'lua',
     once = true,
-    callback = function() require('lazydev').setup(opts) end,
+    callback = load_lazydev,
 })

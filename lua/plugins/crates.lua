@@ -1,7 +1,3 @@
--- crates.nvim：Cargo.toml 依赖管理与补全
-local map = require('utils').map
-local crates = require 'crates'
-
 local opts = {
     -- 启用内置 in-process 语言服务器（blink.cmp 会自动消费它的 LSP 补全）
     lsp = {
@@ -41,11 +37,13 @@ local loaded = false
 local function load_crates()
     if loaded then return end
     loaded = true
-    crates.setup(opts)
+
+    require('crates').setup(opts)
 end
 
--- 为单个 Cargo.toml 缓冲区设置 buffer-local 快捷键
+local map = require('utils').map
 local function setup_crates_keymaps(buf)
+    local crates = require 'crates'
     local buf_opts = { buffer = buf }
 
     map('n', '<leader>ct', crates.toggle, 'Toggle crates', buf_opts)
@@ -70,9 +68,14 @@ local function setup_crates_keymaps(buf)
     map('n', '<leader>cD', crates.open_documentation, 'Crate docs', buf_opts)
     map('n', '<leader>cC', crates.open_crates_io, 'crates.io', buf_opts)
     map('n', '<leader>cL', crates.open_lib_rs, 'lib.rs', buf_opts)
+
+    -- Which-key
+    local ok, wk = pcall(require, 'which-key')
+    if ok then wk.add {
+        { '<leader>c', group = 'Crates', icon = { icon = ' ', color = 'orange' }, buffer = buf },
+    } end
 end
 
--- 进入 Cargo.toml：全局 setup 只做一次，每个缓冲区都设置本地快捷键
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
     group = vim.api.nvim_create_augroup('Crates', { clear = true }),
     pattern = 'Cargo.toml',

@@ -15,7 +15,6 @@ local function treesitter_try_attach(buf, language)
 end
 
 local group = vim.api.nvim_create_augroup('SetupTreesitter', { clear = true })
-
 vim.api.nvim_create_autocmd('FileType', {
     group = group,
     callback = function(args)

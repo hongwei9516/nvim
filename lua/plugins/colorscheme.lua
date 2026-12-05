@@ -2,17 +2,10 @@ require('catppuccin').setup {
     -- 透明背景
     transparent_background = true,
     -- 透明浮动窗口
-    float = { transparent = true },
-
-    integrations = {
-        -- 关闭 notify 集成
-        notify = false,
-        -- mini 集成
-        mini = {
-            enabled = true,
-            indentscope_color = '',
-        },
-    },
+    float = { transparent = true, solid = false },
+    -- 自动集成
+    auto_integrations = true,
+    -- 自定义高亮
     custom_highlights = function(colors)
         return {
             SnacksPickerMatch = { fg = colors.red, bold = true },

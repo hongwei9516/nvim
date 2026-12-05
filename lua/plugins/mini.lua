@@ -1,6 +1,9 @@
-local icons_opts = {}
+-- 图标（保持同步加载，确保其他插件在启动期能正常获取 devicons 接口）
+require('mini.icons').setup {}
+MiniIcons.mock_nvim_web_devicons()
 
-local ai_opts = {
+-- 直接加载，[No Name] 文件也可以直接使用
+require('mini.ai').setup {
     mappings = {
         -- 避开 Neovim>=0.12 内置增量选择键位
         around_next = 'aa',
@@ -9,6 +12,7 @@ local ai_opts = {
     n_lines = 500, -- 解析行数上限
 }
 
+--------------------------------------------------------------------------------------------
 local function get_hipatterns_opts(hipatterns)
     return {
         highlighters = {
@@ -22,20 +26,18 @@ local function get_hipatterns_opts(hipatterns)
     }
 end
 
--- ==================== 模块加载区 ====================
+local loaded = false
+local function load_mini()
+    if loaded then return end
+    loaded = true
 
--- 图标（保持同步加载，确保其他插件在启动期能正常获取 devicons 接口）
-require('mini.icons').setup(icons_opts)
-MiniIcons.mock_nvim_web_devicons()
+    local hipatterns = require 'mini.hipatterns'
+    hipatterns.setup(get_hipatterns_opts(hipatterns))
+end
 
--- 首次进入缓冲区时再加载文本对象与高亮规则
+local group = vim.api.nvim_create_augroup('SetupMiniModules', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
-    group = vim.api.nvim_create_augroup('SetupMiniModules', { clear = true }),
+    group = group,
     once = true,
-    callback = function()
-        require('mini.ai').setup(ai_opts)
-
-        local hipatterns = require 'mini.hipatterns'
-        hipatterns.setup(get_hipatterns_opts(hipatterns))
-    end,
+    callback = load_mini,
 })

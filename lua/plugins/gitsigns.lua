@@ -58,13 +58,17 @@ local opts = {
     end,
 }
 
--- 首次进入缓冲区时初始化
-local gitsigns_group = vim.api.nvim_create_augroup('SetupGitsigns', { clear = true })
+local loaded = false
+local function load_gitsigns()
+    if loaded then return end
+    loaded = true
+
+    require('gitsigns').setup(opts)
+end
+
+local group = vim.api.nvim_create_augroup('SetupGitsigns', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
-    group = gitsigns_group,
+    group = group,
     once = true,
-    callback = function()
-        local gitsigns = require 'gitsigns'
-        gitsigns.setup(opts) -- 控制 gitsigns 标志显示/隐藏
-    end,
+    callback = load_gitsigns,
 })
